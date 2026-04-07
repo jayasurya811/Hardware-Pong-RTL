@@ -190,13 +190,13 @@ Maintains continuous horizontal and vertical counters (`h_counter`, `v_counter`)
  
 **VGA Timing Specifications:**
  
-| Symbol | Parameter | Vertical | Horizontal |
-|--------|-----------|----------|------------|
-| T_S | Sync pulse | 16.7ms / 416,800 clks / 521 lines | 32 µs / 800 clks |
-| T_disp | Display time | 15.36ms / 384,000 clks / 480 lines | 25.6 µs / 640 clks |
-| T_pw | Pulse width | 64 µs / 1,600 clks / 2 lines | 3.84 µs / 96 clks |
-| T_fp | Front porch | 320 µs / 8,000 clks / 10 lines | 640 ns / 16 clks |
-| T_bp | Back porch | 928 µs / 23,200 clks / 29 lines | 1.92 µs / 48 clks |
+| Parameter | Vertical | Horizontal |
+|-----------|----------|------------|
+| Sync pulse | 16.7ms / 416,800 clks / 521 lines | 32 µs / 800 clks |
+| Display time | 15.36ms / 384,000 clks / 480 lines | 25.6 µs / 640 clks |
+| Pulse width | 64 µs / 1,600 clks / 2 lines | 3.84 µs / 96 clks |
+| Front porch | 320 µs / 8,000 clks / 10 lines | 640 ns / 16 clks |
+| Back porch | 928 µs / 23,200 clks / 29 lines | 1.92 µs / 48 clks |
  
 ---
  
