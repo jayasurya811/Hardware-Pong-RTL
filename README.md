@@ -52,38 +52,6 @@ Beyond core mechanics, the system integrates advanced hardware features includin
  
 The system is implemented on a **Nexys4 Artix 7 DDR FPGA board**. The Nexys 4 board is a complete, ready-to-use digital circuit development platform based on the latest Artix-7™ Field Programmable Gate Array (FPGA) from Xilinx. With its large, high-capacity FPGA (Xilinx part number `XC7A100TCSG324`), generous external memories, and collection of USB, Ethernet, and other ports, the Nexys 4 can host designs ranging from introductory combinational circuits to powerful embedded processors.
  
-Several built-in peripherals — including an accelerometer, temperature sensor, MEMs digital microphone, a speaker amplifier, and a lot of I/O devices — allow the Nexys 4 to be used for a wide range of designs without needing any other components.
- 
-### Nexys 4 FPGA Board Peripherals
- 
-**User Interface & Display:**
-- 16 user switches
-- 16 user LEDs
-- Two 4-digit 7-segment displays
-- Two tri-color LEDs
- 
-**Communication & Storage:**
-- USB-UART Bridge
-- Micro SD card connector
-- Serial Flash
-- 16Mbyte CellularRAM
-- Digilent USB-JTAG port for FPGA programming and communication
-- USB HID Host for mice, keyboards, and memory sticks
- 
-**Graphics & Audio:**
-- 12-bit VGA output
-- PWM audio output
-- PDM microphone
- 
-**Sensors & Connectivity:**
-- 3-axis accelerometer
-- Temperature sensor
-- 10/100 Ethernet PHY
- 
-**Expansion & Interfacing:**
-- Four Pmod ports
-- Pmod for XADC signals
- 
 ---
  
 ## Verilog HDL Modules
@@ -238,15 +206,15 @@ A dedicated graphics sub-component for rendering live player scores directly ont
 - VGA synchronization signals (`hsync`, `vsync`) generated glitch-free
  
 ### Game Features
-- Ball physics: accurate wall and paddle bouncing ✅
-- Ball speed variation based on paddle contact region ✅
-- Random ball direction per round via LFSR ✅
-- Collision detection: ball-paddle deflection and scoring ✅
-- CPU opponent real-time ball tracking ✅
-- Score tracking on VGA monitor and 7-segment display ✅
-- Power-up: paddle doubles on collection, resets after 8 seconds ✅
-- Noob mode reduces speed for beginners ✅
-- Unbeatable CPU tracks more aggressively than regular CPU ✅
+- Ball physics: accurate wall and paddle bouncing
+- Ball speed variation based on paddle contact region
+- Random ball direction per round via LFSR
+- Collision detection: ball-paddle deflection and scoring
+- CPU opponent real-time ball tracking
+- Score tracking on VGA monitor and 7-segment display
+- Power-up: paddle doubles on collection, resets after 8 seconds
+- Noob mode reduces speed for beginners
+- Unbeatable CPU tracks more aggressively than regular CPU
  
 ---
  
@@ -265,63 +233,3 @@ The game supports real-time user input via push buttons on the FPGA. Directional
 | `pad1[0]` | P18 |
 | `pad0[1]` | M18 |
 | `pad0[0]` | M17 |
- 
----
- 
-## Testing and Debugging
- 
-### Milestone 1: Initial Ball Movement
-Successfully implemented basic ball motion with wall collision detection using if-else conditions and clock-controlled updates, laying the foundation for real-time gameplay.
- 
-### Milestone 2: Paddle Motion
-Implemented logic for paddle motion using user inputs through push buttons on FPGA, with restrictions on paddle motion after collisions with top and bottom walls.
- 
-### Milestone 3: Classic Pong Game Theme
-Coded the border, middle dotted line, paddles and ball as a Classic Pong game theme VGA renderer.
- 
-### Milestone 4: Integration of Ball and Paddles with Scores
-Integrated ball and paddle motion. Displayed scores on screen and 7-segment display on FPGA.
- 
-### Milestone 5: Start and Game Over Screen
-Implemented game start screen and game over screen. Game over screen is displayed when any player scores 3 points.
- 
-### Milestone 6: CPU Mode
-Integrated an automated opponent logic that tracks the ball's vertical position and adjusts the left paddle's movement based on two selectable difficulty tiers, ranging from a reactive "beatable" level to a predictive "unbeatable" algorithm.
- 
----
- 
-## Future Scope
- 
-### 1. Addition of Sound
-Upgrading from basic PWM tones to a dedicated DAC-based audio system for polyphonic sound effects, including distinct noises for hits, scores, and power-up activations.
- 
-### 2. PS/2 Keyboard Integration for Controls
-Currently, direction control is handled through physical pushbuttons on the FPGA board. A more versatile approach would be interfacing a PS/2 keyboard with the FPGA to allow standard directional key inputs.
- 
-### 3. Advanced Physics & Multi-Ball
-Implementing "spin" mechanics where paddle velocity affects the ball's bounce angle, and adding support for multiple balls simultaneously using enhanced memory tracking.
- 
-### 4. Pause/Resume
-A hardware clock-enable toggle to "freeze" the ball and paddle registers. This would stop all movement and timers while keeping the VGA output active, ensuring a static, flicker-free image until gameplay is resumed.
- 
----
- 
-## References
-- [Nexys4 DDR FPGA Board Manual](https://digilent.com/reference/_media/nexys4-ddr%3Anexys4ddr_rm.pdf)
-- [IEEE Snake Game on FPGA](https://ieee.nitk.ac.in/virtual_expo/report/76)
-- [Basic Hardware Pong - GitHub](https://github.com/Amy-Liao/FPGAboard-PongGame)
-- [Pong Game on FPGA - YouTube](https://www.youtube.com/watch?v=GeGtfDYy8bo)
-- [Project F – Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics/)
- 
----
- 
-## Team
- 
-### Mentors
-- Jaya Surya
-- Shreyan Ghosh
-- Rupankar
- 
-### Mentees
-- Rahi Pakhale
-- Gowrinanda R.
